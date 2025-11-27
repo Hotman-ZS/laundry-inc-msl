@@ -5,6 +5,11 @@ $queryLevelMenu = mysqli_query($config, "SELECT * FROM menus
 JOIN level_menus ON menus.id = level_menus.menu_id WHERE level_id ='$level_id'
 ORDER BY `order` ASC");
 $rowLevelMenus = mysqli_fetch_all($queryLevelMenu, MYSQLI_ASSOC);
+
+$queryLevelModuls = mysqli_query($config, "SELECT * FROM moduls 
+JOIN level_moduls ON moduls.id = level_moduls.modul_id WHERE level_id ='$level_id'
+ORDER BY orders ASC");
+$rowLevelModuls = mysqli_fetch_all($queryLevelModuls, MYSQLI_ASSOC);
 ?>
 <aside id="sidebar" class="sidebar">
 
@@ -15,8 +20,10 @@ $rowLevelMenus = mysqli_fetch_all($queryLevelMenu, MYSQLI_ASSOC);
                     <i class="<?php echo $rowLevelMenu['icon'] ?>"></i>
                     <span><?php echo $rowLevelMenu['name'] ?></span>
                 </a>
-            </li><!-- End Dashboard Nav -->
+            </li>
         <?php endforeach ?>
+
+        <!-- End Dashboard Nav -->
 
         <!-- <li class="nav-item">
             <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
@@ -203,5 +210,14 @@ $rowLevelMenus = mysqli_fetch_all($queryLevelMenu, MYSQLI_ASSOC);
         <!-- End Blank Page Nav -->
 
     </ul>
-
+     <ul class="sidebar-nav" id="sidebar-nav">
+        <?php foreach ($rowLevelModuls as $rowLevelModul): ?>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="?page=<?php echo $rowLevelModul['link'] ?>">
+                    <i class="<?php echo $rowLevelModul['icon'] ?>"></i>
+                    <span><?php echo $rowLevelModul['name'] ?></span>
+                </a>
+            </li>
+        <?php endforeach ?>
+     </ul>
 </aside>

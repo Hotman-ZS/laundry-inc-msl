@@ -32,6 +32,9 @@ if (isset($_GET['delete'])) {
                                 <a class="btn btn-danger btn-sm" href="?page=add-role-menu&edit=<?php echo $value['id'] ?>">
                                     <i class="bi bi-plus"></i>
                                 </a>
+                                 <a class="btn btn-danger btn-sm" href="?page=add-role-modul&edit=<?php echo $value['id'] ?>">
+                                    <i class="bi bi-card-heading"></i>
+                                </a>
                                 <a class="btn btn-success btn-sm" href="?page=tambah-level&edit=<?php echo $value['id'] ?>">
                                     <i class="bi bi-pencil"></i>
                                 </a>
